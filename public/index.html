@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bus Fare Checker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <h1>🚌 Bus Fare Checker</h1>
+        <p>Find the best bus routes and fares for your journey</p>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Search Section -->
+      <section class="search-section">
+        <div class="search-card">
+          <h2>Search Buses</h2>
+          <form id="searchForm">
+            <div class="form-group">
+              <label for="fromCity">From:</label>
+              <select id="fromCity" required>
+                <option value="">Select departure city</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="toCity">To:</label>
+              <select id="toCity" required>
+                <option value="">Select destination city</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn-search">Search Buses</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Results Section -->
+      <section class="results-section" id="resultsSection" style="display: none;">
+        <h2>Available Buses</h2>
+        <div class="buses-container" id="busesContainer">
+          <!-- Bus cards will be loaded here -->
+        </div>
+      </section>
+
+      <!-- No Results Message -->
+      <section class="no-results" id="noResultsSection" style="display: none;">
+        <p>No buses found for this route. Please try another search.</p>
+      </section>
+
+      <!-- Loading -->
+      <div class="loading" id="loading" style="display: none;">
+        <div class="spinner"></div>
+        <p>Searching buses...</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- Booking Modal -->
+  <div class="modal" id="bookingModal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Book Your Bus</h2>
+      <div id="bookingDetails"></div>
+      <form id="bookingForm">
+        <div class="form-group">
+          <label for="passengers">Number of Passengers:</label>
+          <input type="number" id="passengers" min="1" max="10" value="1" required>
+        </div>
+        <div class="fare-summary">
+          <p>Price per seat: <strong id="pricePerSeat">$0</strong></p>
+          <p>Total fare: <strong id="totalFare">$0</strong></p>
+        </div>
+        <button type="submit" class="btn-book">Confirm Booking</button>
+        <button type="button" class="btn-cancel" onclick="closeBookingModal()">Cancel</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Booking Confirmation Modal -->
+  <div class="modal" id="confirmationModal">
+    <div class="modal-content confirmation">
+      <span class="close" onclick="closeConfirmationModal()">&times;</span>
+      <h2>✓ Booking Confirmed!</h2>
+      <div id="confirmationDetails"></div>
+      <button type="button" class="btn-close" onclick="closeConfirmationModal()">Done</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
